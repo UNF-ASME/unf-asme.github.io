@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ASME at UNF</title>
+<meta name="description" content="The American Society of Mechanical Engineers student chapter at the University of North Florida. Projects, officers, sponsorship and how to join.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* Layout idea: the page reads like an engineering drawing sheet. Faint grid paper,
+   a title block in the header, numbered callouts for sections, dimension lines as dividers. */
+:root {
+  --paper: #f4f6f8;
+  --sheet: #ffffff;
+  --ink: #0f1d33;
+  --muted: #55627a;
+  --line: #cfd7e3;
+  --grid: rgba(15, 45, 100, 0.06);
+  --navy: #0b2a5b;
+  --accent: #e2731b;
+  --accent-ink: #ffffff;
+  --done: #1f7a4d;
+  --display: "Barlow Condensed", "Arial Narrow", "Helvetica Neue", sans-serif;
+  --body: "IBM Plex Sans", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --paper: #0a1a33;
+    --sheet: #0f2242;
+    --ink: #e8eef8;
+    --muted: #9fb0cc;
+    --line: #26406a;
+    --grid: rgba(150, 190, 255, 0.07);
+    --navy: #8fb6ff;
+    --accent: #f29a4a;
+    --accent-ink: #1a0f04;
+    --done: #57c98d;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --paper: #0a1a33;
+  --sheet: #0f2242;
+  --ink: #e8eef8;
+  --muted: #9fb0cc;
+  --line: #26406a;
+  --grid: rgba(150, 190, 255, 0.07);
+  --navy: #8fb6ff;
+  --accent: #f29a4a;
+  --accent-ink: #1a0f04;
+  --done: #57c98d;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } * { transition: none !important; } }
+body {
+  margin: 0;
+  background-color: var(--paper);
+  background-image:
+    linear-gradient(var(--grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  color: var(--ink);
+  font: 400 17px/1.6 var(--body);
+}
+a { color: var(--navy); text-underline-offset: 3px; }
+a:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+h1, h2, h3 { font-family: var(--display); line-height: 1.05; text-wrap: balance; margin: 0; letter-spacing: 0.01em; }
+p { margin: 0; max-width: 65ch; }
+.wrap { width: min(1120px, 100% - 32px); margin-inline: auto; }
+
+/* ---------- Header title block ---------- */
+.top {
+  position: sticky; top: 0; z-index: 10;
+  background: var(--sheet);
+  border-bottom: 2px solid var(--ink);
+}
+.top .wrap { display: flex; align-items: stretch; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.brand { display: flex; align-items: center; gap: 12px; padding: 10px 0; text-decoration: none; color: var(--ink); }
+.brand svg { width: 40px; height: 40px; flex: none; }
+.brand b { font: 700 22px/1 var(--display); letter-spacing: 0.04em; display: block; }
+.brand small { font: 400 12px/1.2 var(--mono); color: var(--muted); }
+nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; height: 100%; }
+nav a {
+  display: flex; align-items: center; height: 100%; min-height: 44px; padding: 0 14px;
+  font: 600 16px/1 var(--display); text-transform: uppercase; letter-spacing: 0.08em;
+  text-decoration: none; color: var(--ink); border-left: 1px solid var(--line);
+}
+nav a:hover { background: var(--paper); }
+nav a.cta { background: var(--accent); color: var(--accent-ink); border-left: 0; }
+nav a.cta:hover { filter: brightness(1.05); background: var(--accent); }
+
+/* ---------- Hero ---------- */
+.hero { padding: 56px 0 40px; }
+.hero .wrap { display: grid; grid-template-columns: 1.25fr 1fr; gap: 40px; align-items: center; }
+.eyebrow { font: 500 13px/1 var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.12em; }
+.hero h1 { font-size: clamp(48px, 8vw, 92px); font-weight: 700; text-transform: uppercase; margin: 14px 0 18px; }
+.hero h1 span { color: var(--navy); }
+.hero p.lede { font-size: 19px; color: var(--muted); }
+.actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 26px; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px;
+  font: 600 17px/1 var(--display); text-transform: uppercase; letter-spacing: 0.08em;
+  text-decoration: none; border: 2px solid var(--ink); color: var(--ink); background: var(--sheet);
+}
+.btn.primary { background: var(--accent); color: var(--accent-ink); border-color: var(--accent); }
+.btn:hover { transform: translateY(-1px); }
+
+/* Title-block style fact table */
+.titleblock { background: var(--sheet); border: 2px solid var(--ink); font-family: var(--mono); font-size: 14px; }
+.titleblock .tb-head { padding: 10px 14px; border-bottom: 2px solid var(--ink); font: 700 20px/1.1 var(--display); letter-spacing: 0.06em; text-transform: uppercase; }
+.titleblock dl { margin: 0; display: grid; grid-template-columns: 1fr 1fr; }
+.titleblock div { padding: 10px 14px; border-bottom: 1px solid var(--line); }
+.titleblock div:nth-child(odd) { border-right: 1px solid var(--line); }
+.titleblock div.full { grid-column: 1 / -1; border-right: 0; }
+.titleblock dt { font-size: 11px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.titleblock dd { margin: 2px 0 0; color: var(--ink); font-weight: 500; font-variant-numeric: tabular-nums; }
+.titleblock dd.big { font: 700 34px/1 var(--display); }
+
+/* ---------- Sections ---------- */
+section { padding: 56px 0; }
+.sec-head { display: flex; align-items: baseline; gap: 14px; margin-bottom: 8px; }
+.callout {
+  flex: none; width: 34px; height: 34px; border: 2px solid var(--ink); border-radius: 50%;
+  display: grid; place-items: center; font: 600 15px/1 var(--mono); background: var(--sheet);
+}
+.sec-head h2 { font-size: clamp(34px, 5vw, 52px); text-transform: uppercase; }
+.dim { display: flex; align-items: center; gap: 10px; margin: 6px 0 28px; color: var(--muted); font: 400 12px/1 var(--mono); }
+.dim::before, .dim::after { content: ""; height: 1px; background: var(--muted); flex: 1; }
+.dim::before { max-width: 40px; }
+.sec-intro { color: var(--muted); margin-bottom: 28px; }
+
+/* Projects */
+.projects { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.card { background: var(--sheet); border: 1px solid var(--line); padding: 24px; display: flex; flex-direction: column; gap: 12px; }
+.card.feature { grid-column: 1 / -1; border: 2px solid var(--ink); display: grid; grid-template-columns: 1fr 1fr; gap: 32px; padding: 32px; }
+.card h3 { font-size: 30px; text-transform: uppercase; }
+.card .tag { font: 500 12px/1 var(--mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.1em; }
+.card p { color: var(--muted); }
+.card .meta { margin-top: auto; padding-top: 12px; border-top: 1px dashed var(--line); font: 400 13px/1.4 var(--mono); color: var(--muted); }
+
+/* Build tracker */
+.tracker h4 { margin: 0 0 4px; font: 600 18px/1.2 var(--display); text-transform: uppercase; letter-spacing: 0.06em; }
+.tracker .asof { font: 400 12px/1 var(--mono); color: var(--muted); margin-bottom: 14px; display: block; }
+.bar { height: 10px; background: var(--paper); border: 1px solid var(--line); margin-bottom: 16px; position: relative; }
+.bar i { position: absolute; inset: 0 auto 0 0; background: var(--done); }
+.steps { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+.steps li { display: grid; grid-template-columns: 22px 1fr auto; align-items: center; gap: 10px; padding: 7px 0; border-bottom: 1px solid var(--line); font-size: 15px; }
+.steps .dot { width: 14px; height: 14px; border: 2px solid var(--muted); border-radius: 50%; }
+.steps li.done .dot { background: var(--done); border-color: var(--done); }
+.steps li.next .dot { border-color: var(--accent); background: repeating-linear-gradient(45deg, var(--accent) 0 2px, transparent 2px 5px); }
+.steps .st { font: 500 11px/1 var(--mono); text-transform: uppercase; letter-spacing: 0.08em; color: var(--muted); }
+.steps li.done .st { color: var(--done); }
+.steps li.next .st { color: var(--accent); }
+
+/* Meetings strip */
+.strip { background: var(--navy); color: var(--paper); }
+:root[data-theme="dark"] .strip { color: #0a1a33; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .strip { color: #0a1a33; } }
+.strip .wrap { display: grid; grid-template-columns: 1fr 1.3fr; gap: 40px; align-items: center; }
+.strip h2 { font-size: clamp(34px, 5vw, 52px); text-transform: uppercase; }
+.strip p { opacity: 0.9; }
+.strip ul { margin: 0; padding: 0; list-style: none; display: grid; gap: 12px; }
+.strip li { display: grid; grid-template-columns: 34px 1fr; gap: 12px; align-items: start; }
+.strip li b { font: 600 15px/34px var(--mono); border: 2px solid currentColor; border-radius: 50%; width: 34px; height: 34px; text-align: center; }
+
+/* People */
+.people { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; }
+.person { background: var(--sheet); border: 1px solid var(--line); padding: 18px 20px; display: grid; grid-template-columns: 48px 1fr; gap: 14px; align-items: center; }
+.initials { width: 48px; height: 48px; display: grid; place-items: center; border: 2px solid var(--ink); font: 700 20px/1 var(--display); background: var(--paper); }
+.person b { display: block; font-weight: 600; }
+.person span { font: 400 13px/1.35 var(--mono); color: var(--muted); overflow-wrap: anywhere; }
+.sub { margin: 32px 0 14px; font: 600 20px/1 var(--display); text-transform: uppercase; letter-spacing: 0.06em; }
+
+/* Sponsors */
+.sponsor-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.thanks { background: var(--sheet); border: 1px solid var(--line); padding: 28px; display: flex; flex-direction: column; gap: 12px; }
+.thanks .name { font: 700 34px/1 var(--display); text-transform: uppercase; }
+.ask { border: 2px dashed var(--accent); padding: 28px; display: flex; flex-direction: column; gap: 14px; background: var(--sheet); }
+.ask h3 { font-size: 30px; text-transform: uppercase; }
+.ask ul { margin: 0; padding-left: 20px; color: var(--muted); }
+
+/* Join */
+.join { background: var(--sheet); border: 2px solid var(--ink); padding: 36px; display: grid; grid-template-columns: 1.2fr 1fr; gap: 32px; align-items: center; }
+.join h2 { font-size: clamp(34px, 5vw, 52px); text-transform: uppercase; }
+.join ol { margin: 0; padding-left: 22px; display: grid; gap: 8px; }
+
+footer { border-top: 2px solid var(--ink); background: var(--sheet); padding: 20px 0; font: 400 13px/1.5 var(--mono); color: var(--muted); }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; }
+
+@media (max-width: 860px) {
+  .hero .wrap, .card.feature, .strip .wrap, .sponsor-grid, .join { grid-template-columns: 1fr; }
+  .projects { grid-template-columns: 1fr; }
+  nav { width: 100%; }
+  nav ul { width: 100%; border-top: 1px solid var(--line); }
+  nav li { flex: 1 1 auto; }
+  nav a { justify-content: center; padding: 0 10px; font-size: 14px; }
+  nav li:first-child a { border-left: 0; }
+}
+@media (max-width: 420px) {
+  .titleblock dl { grid-template-columns: 1fr; }
+  .titleblock div:nth-child(odd) { border-right: 0; }
+  .card.feature, .join { padding: 22px; }
+}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top" aria-label="ASME at UNF, back to top">
+      <svg viewBox="0 0 40 40" aria-hidden="true">
+        <rect x="1" y="1" width="38" height="38" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="20" cy="20" r="11" fill="none" stroke="currentColor" stroke-width="2"/>
+        <circle cx="20" cy="20" r="4" fill="var(--accent)"/>
+        <path d="M20 4v6M20 30v6M4 20h6M30 20h6" stroke="currentColor" stroke-width="2"/>
+      </svg>
+      <span><b>ASME · UNF</b><small>Student Chapter · Jacksonville, FL</small></span>
+    </a>
+    <nav aria-label="Sections">
+      <ul>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#meetings">Meetings</a></li>
+        <li><a href="#officers">Officers</a></li>
+        <li><a href="#sponsors">Sponsors</a></li>
+        <li><a class="cta" href="#join">Join</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+  <section class="hero">
+    <div class="wrap">
+      <div>
+        <span class="eyebrow">American Society of Mechanical Engineers</span>
+        <h1>We build <span>things</span> at UNF.</h1>
+        <p class="lede">The ASME student chapter at the University of North Florida. We design and build competition projects, bring in engineers from industry to talk shop, and help members land internships. Open to every major.</p>
+        <div class="actions">
+          <a class="btn primary" href="#join">Get involved</a>
+          <a class="btn" href="#sponsors">Sponsor RoboBoat</a>
+        </div>
+      </div>
+
+      <aside class="titleblock" aria-label="Chapter at a glance">
+        <div class="tb-head">Chapter Data Sheet</div>
+        <dl>
+          <div><dt>Members</dt><dd class="big">~30</dd></div>
+          <div><dt>Refounded</dt><dd class="big">2025</dd></div>
+          <div><dt>Majors</dt><dd>ME · EE · CS</dd></div>
+          <div><dt>Active builds</dt><dd>RoboBoat 2027</dd></div>
+          <div class="full"><dt>Faculty advisor</dt><dd>Christopher Oshman</dd></div>
+          <div class="full"><dt>Location</dt><dd>College of Computing, Engineering &amp; Construction · UNF</dd></div>
+        </dl>
+      </aside>
+    </div>
+  </section>
+
+  <section id="projects">
+    <div class="wrap">
+      <div class="sec-head"><span class="callout">1</span><h2>Projects</h2></div>
+      <div class="dim">hands-on work, member-built</div>
+
+      <div class="projects">
+        <article class="card feature">
+          <div style="display:flex;flex-direction:column;gap:12px">
+            <span class="tag">Competition · In progress</span>
+            <h3>RoboBoat 2027</h3>
+            <p>Our first entry in RoboNation's RoboBoat competition, where student teams build autonomous surface vessels that navigate a course and complete tasks with no one at the controls. More than 15 members are on the team, split across hull and structure, propulsion, electrical and software.</p>
+            <p>The boat is a catamaran. The hulls and frame are cut, and we built a dedicated test fixture to characterize the thrusters before they go in the water.</p>
+            <div class="meta">Team leads: Ryan Gollnick · Ivan Stevenson · Nathaniel Pease</div>
+          </div>
+          <div class="tracker" aria-label="RoboBoat build progress">
+            <h4>Build tracker</h4>
+            <span class="asof">Status as of November 2026</span>
+            <div class="bar" role="img" aria-label="3 of 8 milestones complete"><i style="width:37.5%"></i></div>
+            <ol class="steps">
+              <li class="done"><span class="dot"></span>Concept &amp; catamaran layout<span class="st">Done</span></li>
+              <li class="done"><span class="dot"></span>Cut hulls and frame<span class="st">Done</span></li>
+              <li class="done"><span class="dot"></span>Motor test fixture<span class="st">Done</span></li>
+              <li class="next"><span class="dot"></span>Fiberglass the hulls<span class="st">Next</span></li>
+              <li><span class="dot"></span>Buy electrical components<span class="st">Funding</span></li>
+              <li><span class="dot"></span>Integrate propulsion, power &amp; sensors<span class="st">Planned</span></li>
+              <li><span class="dot"></span>Water testing &amp; autonomy tuning<span class="st">Planned</span></li>
+              <li><span class="dot"></span>Compete at RoboBoat 2027<span class="st">Goal</span></li>
+            </ol>
+          </div>
+        </article>
+
+        <article class="card">
+          <span class="tag">Lab equipment · Complete</span>
+          <h3>Wind Tunnel</h3>
+          <p>Members designed and built a wind tunnel over summer 2026 so students can run their own aerodynamics tests instead of relying on simulation alone.</p>
+          <div class="meta">Built summer 2026 · Sponsored by Beachside Custom Vans</div>
+        </article>
+
+        <article class="card">
+          <span class="tag">Competition · 2026</span>
+          <h3>IAM3D</h3>
+          <p>The chapter competed in ASME's Innovative Additive Manufacturing 3D Challenge in 2026, designing a part around what 3D printing makes possible.</p>
+          <div class="meta">Competed 2026</div>
+        </article>
+
+        <article class="card">
+          <span class="tag">Speaker series · Ongoing</span>
+          <h3>Industry Talks</h3>
+          <p>Engineers from companies around Northeast Florida visit our general body meetings to talk about their work, their career paths, and what they look for in interns.</p>
+          <div class="meta">Every general body meeting</div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section id="meetings" class="strip">
+    <div class="wrap">
+      <div>
+        <h2>General Body Meetings</h2>
+        <p style="margin-top:14px">Meetings are open to every UNF student. Dates, times and rooms are posted on our Instagram, <a href="https://www.instagram.com/unf_asme/" style="color:inherit">@unf_asme</a>.</p>
+      </div>
+      <ul>
+        <li><b>A</b><span><strong>Guest speakers.</strong> Working engineers talk about real projects and how they got hired.</span></li>
+        <li><b>B</b><span><strong>Project updates.</strong> Hear where RoboBoat and other builds stand and where help is needed.</span></li>
+        <li><b>C</b><span><strong>Networking.</strong> Meet upperclassmen, alumni and company reps who can point you toward internships.</span></li>
+      </ul>
+    </div>
+  </section>
+
+  <section id="officers">
+    <div class="wrap">
+      <div class="sec-head"><span class="callout">2</span><h2>Officers</h2></div>
+      <div class="dim">2026–2027 executive board</div>
+
+      <div class="people">
+        <div class="person"><span class="initials" aria-hidden="true">AB</span><div><b>Andrew Britts</b><span>President</span></div></div>
+        <div class="person"><span class="initials" aria-hidden="true">RG</span><div><b>Ryan Gollnick</b><span>Vice President</span></div></div>
+        <div class="person"><span class="initials" aria-hidden="true">TH</span><div><b>Tony Ha</b><span>PR Manager<br><a href="mailto:n01587365@unf.edu">n01587365@unf.edu</a></span></div></div>
+        <div class="person"><span class="initials" aria-hidden="true">V</span><div><b>Vince</b><span>Treasurer</span></div></div>
+        <div class="person"><span class="initials" aria-hidden="true">CO</span><div><b>Christopher Oshman</b><span>Faculty Advisor</span></div></div>
+      </div>
+
+      <h3 class="sub">RoboBoat Team Leads</h3>
+      <div class="people">
+        <div class="person"><span class="initials" aria-hidden="true">RG</span><div><b>Ryan Gollnick</b><span>Team Lead · Mechanical</span></div></div>
+        <div class="person"><span class="initials" aria-hidden="true">IS</span><div><b>Ivan Stevenson</b><span>Team Lead</span></div></div>
+        <div class="person"><span class="initials" aria-hidden="true">NP</span><div><b>Nathaniel Pease</b><span>Team Lead</span></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sponsors">
+    <div class="wrap">
+      <div class="sec-head"><span class="callout">3</span><h2>Sponsors</h2></div>
+      <div class="dim">the companies that make the builds possible</div>
+
+      <div class="sponsor-grid">
+        <div class="thanks">
+          <span class="eyebrow">Thank you</span>
+          <span class="name">Beachside Custom Vans</span>
+          <p>Sponsor of the chapter's wind tunnel build, summer 2026.</p>
+        </div>
+        <div class="ask">
+          <h3>Sponsor RoboBoat 2027</h3>
+          <p>We still need to buy the boat's electrical system and fund travel to competition. Sponsors get:</p>
+          <ul>
+            <li>Your logo on the boat, team shirts and this site</li>
+            <li>Direct access to a team of motivated ME, EE and CS students</li>
+            <li>A speaking slot at a general body meeting</li>
+          </ul>
+          <p>Ask for our sponsorship packet by messaging <a href="https://www.instagram.com/unf_asme/">@unf_asme</a> on Instagram.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="join">
+    <div class="wrap">
+      <div class="join">
+        <div>
+          <span class="eyebrow">Any major, any year</span>
+          <h2 style="margin-top:10px">Join ASME at UNF</h2>
+          <p style="margin-top:14px;color:var(--muted)">You don't need experience to start. Show up, pick a subteam, and learn by building alongside people who've done it before.</p>
+        </div>
+        <ol>
+          <li>Follow <a href="https://www.instagram.com/unf_asme/">@unf_asme</a> for meeting times.</li>
+          <li>Come to a general body meeting.</li>
+          <li>Talk to a RoboBoat lead about which subteam fits you.</li>
+          <li>Start building.</li>
+        </ol>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>ASME Student Chapter · University of North Florida · Jacksonville, FL</span>
+    <span>Instagram: <a href="https://www.instagram.com/unf_asme/">@unf_asme</a></span>
+  </div>
+</footer>
+</body>
+</html>
